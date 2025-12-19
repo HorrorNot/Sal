@@ -1,0 +1,23 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
+
+function require_login() {
+  if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit;
+  }
+}
+
+function require_admin() {
+  require_login();
+
+  if (
+    !isset($_SESSION['user']['role']) ||
+    $_SESSION['user']['role'] !== 'admin'
+  ) {
+    http_response_code(403);
+    exit("Доступ запрещён: вы не администратор");
+  }
+}
